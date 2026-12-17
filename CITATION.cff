@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite the reviewed paper as well as this check."
+title: "Second Derivation review of 1509.07649v1"
+version: 0.1.0-rc1
+authors:
+  - name: Second Derivation
+url: https://github.com/secondderivation/check-arxiv-1509-07649
+references:
+  - type: article
+    title: "Cosmology with Strong Lensing Systems"
+    authors:
+      - name: "Shuo Cao"
+      - name: "Marek Biesiada"
+      - name: "Raphael Gavazzi"
+      - name: "Aleksandra Piorkowska"
+      - name: "Zong-Hong Zhu"
+    doi: 10.1088/0004-637x/806/2/185
+    url: https://arxiv.org/abs/1509.07649v1

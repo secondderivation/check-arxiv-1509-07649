@@ -1,0 +1,84 @@
+{
+  "_about": "Convention sheet for arXiv:1509.07649v1, committed at V1 before any computation.",
+  "model": "Flat XCDM with Omega_m fixed at 0.315 (Sect. 4). D_th = int_zl^zs dz/h / int_0^zs dz/h (Eq. observable), h^2 = Om(1+z)^3 + (1-Om)(1+z)^(3(1+w)); trapezoid on a 0.0005 grid to z = 3.6.",
+  "omega_m": 0.315,
+  "delta_theta_E": 0.05,
+  "observable": "D_obs = c^2 theta_E / (4 pi sigma^2) (theta_ap/theta_E)^(2-gamma) / f(gamma) (Eq. NewObservable, f from Eq. f factor); Delta D = D_obs sqrt(4 (dsigma/sigma)^2 + (1-gamma)^2 0.05^2) (Eq. uncertainty), evaluated at the trial gamma (gamma_i = gamma0 + gamma1 z_l,i for XCDM2).",
+  "conventions": {
+    "sap": "sigma_ap with theta_ap (Table 1 columns 4 and 7)",
+    "s0_A1": "sigma_0 with theta_ap kept, the literal reading of 'replace sigma_ap with sigma_0' in Eqs. Einstein, NewObservable, uncertainty",
+    "s0_A2": "sigma_0 with theta_ap replaced by theta_eff/2 (the aperture sigma_0 refers to)"
+  },
+  "likelihood": {
+    "E1": "L ~ exp(-chi^2/2) as printed (no normalisation term)",
+    "E2": "E1 times prod 1/Delta D_i (gamma-dependent Gaussian normalisation), sensitivity reading"
+  },
+  "w_priors": {
+    "_about": "Not stated in the paper; uniform. Labels name the reading.",
+    "W1": [
+      -3.0,
+      0.0
+    ],
+    "W2": [
+      -5.0,
+      0.5
+    ]
+  },
+  "grids": {
+    "w_fine": [
+      -5.0,
+      0.5,
+      0.005
+    ],
+    "w_coarse": [
+      -5.0,
+      0.5,
+      0.01
+    ],
+    "gamma": [
+      1.6,
+      2.45,
+      0.002
+    ],
+    "gamma0": [
+      1.7,
+      2.45,
+      0.005
+    ],
+    "gamma1": [
+      -0.8,
+      0.6,
+      0.01
+    ],
+    "gamma_valid": [
+      1.55,
+      2.48
+    ],
+    "_about": "Uniform priors equal to the grid ranges for gamma, gamma0, gamma1; XCDM2 cells with any lens gamma outside gamma_valid excluded. f(gamma) vanishes at gamma = 2.5 (factor 5 - 2 gamma), so D_obs diverges there; all gamma ranges stay below 2.5."
+  },
+  "summary_readings": "centre: mean, median, marginal mode, global best fit; 1 sigma limits: equal-tail or HPD of the 1D marginal. Text calls the values 'best-fit values' and 'marginalized 1 sigma constraints'.",
+  "tolerance": {
+    "_about": "half-unit of the last printed digit + k x printed 1 sigma (mean of + and -)",
+    "k_centre": 0.05,
+    "k_1s": 0.07
+  },
+  "decision": "Per reading: R if centre and both offsets within tolerance, W within twice, else mismatch. A parameter is reproduced if R under at least one (convention variant, likelihood, w prior, summary) reading; the reading is named and the full matrix reported. Mismatch under every reading: S0 candidate (unstated priors or summary). If w centre misses by more than 0.5 printed sigma under every reading for a convention, S1 review flag for V5. Prior-edge mass > 5 % recorded as prior-bounded (lower limits not interpretable).",
+  "documentary": "c2: f(2) = 1; Eq. uncertainty vs finite-difference propagation (gamma-1 exponent of theta_E); sigma_0 column vs Jorgensen sigma_0 = sigma_ap (theta_eff/(2 theta_ap))^-0.04 per row with rounding allowance (value and error); survey counts 57/25/5/31; median z_l per survey vs 0.215/0.517/0.81/0.456; SL2S max z_l 0.8; apertures 1.5'' SLACS, 1'' BELLS. c3 context: residual (D_obs - D_th)/D_obs correlation with sigma_0 vs 'ca. -0.6' (XCDM1, E1, W1). c5: text vs Table 2 strings; w = -1 inside the printed 1 sigma for each XCDM row; overlap with Planck+BAO -1.13 +0.13 -0.10.",
+  "control": {
+    "truth": {
+      "w": -1.0,
+      "gamma": 2.05
+    },
+    "limits": {
+      "f2": 1e-12,
+      "dth": 1e-06,
+      "gauss": 0.006,
+      "noiseless_w": 0.006,
+      "noiseless_gamma": 0.0021,
+      "noiseless_chi2": 0.0001
+    },
+    "description": "C1: f(2) = 1; trapezoid D_th vs independent Simpson integration at w = -1, -0.5, -2 for all 118 lenses; Gaussian known answer for the 1D statistics; noiseless synthetic sigma (so that D_obs(gamma = 2.05) = D_th(w = -1)) recovered by the XCDM1 grid. All must pass before c2-c5."
+  },
+  "out_of_scope": "CPL1, CPL2 and the SN comparison (only printed strings in c5 if quoted), figures, anisotropy, line-of-sight effects, MCMC rerun.",
+  "severity": "GUIDELINES v5.6: S0 and at most S1 review flags at this pass; no S2/S3."
+}
